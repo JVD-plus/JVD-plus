@@ -137,6 +137,111 @@ function AuthPage({mode}) {
   );
 }
 
+function Landing() {
+  return (
+    <div className="landing-page">
+      <Topbar />
+      <section className="hero" id="experience">
+        <div className="hero-copy">
+          <div className="eyebrow">ONE WORLD. ENDLESS POSSIBILITIES.</div>
+          <h1>Meet your world of <span>possibilities.</span></h1>
+          <p>
+            One AI-powered platform for everyday life.
+            Discover intelligence, community, learning and creativity
+            in one connected ecosystem.
+          </p>
+          <div className="hero-actions">
+            <Link to="/signup" className="btn btn-primary">
+              Explore JVD-plus <ArrowUpRight size={17}/>
+            </Link>
+            <Link to="/login" className="btn">
+              Sign in
+            </Link>
+          </div>
+          <div className="hero-trust">
+            <span><Globe2 size={15}/> Global ecosystem</span>
+            <span><Sparkles size={15}/> Built for tomorrow</span>
+          </div>
+        </div>
+        <div className="hero-visual">
+          <GlobeVisual />
+        </div>
+      </section>
+
+      <section className="ecosystem-section" id="ecosystem">
+        <div className="eyebrow">THE JVD-PLUS ECOSYSTEM</div>
+        <h2>Five spaces. One connected world.</h2>
+        <div className="dash-module-grid">
+          {modules.map((m, i) => (
+            <div className={`dash-module tone-${m.tone}`} key={m.name}>
+              <span className="module-icon"><m.icon size={21}/></span>
+              <span className="module-number">0{i + 1}</span>
+              <h3>{m.short}</h3>
+              <p>{m.desc}</p>
+              <span className="open-module">{m.tag}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="landing-footer" id="vision">
+        <Brand />
+        <p>Powered by J International Marketing</p>
+        <span>© JVD-plus</span>
+      </footer>
+    </div>
+  );
+}
+
+function AppLayout({ children, user, onSignOut }) {
+  const location = useLocation();
+
+  return (
+    <div className="app-shell">
+      <aside className="app-sidebar">
+        <Brand small />
+        <div className="sidebar-label">YOUR WORKSPACE</div>
+        <Link to="/app" className={location.pathname === "/app" ? "active" : ""}>
+          <LayoutDashboard size={18}/> Overview
+        </Link>
+        {modules.map(m => {
+          const Icon = m.icon;
+          return (
+            <Link
+              key={m.path}
+              to={m.path}
+              className={location.pathname === m.path ? "active" : ""}
+            >
+              <Icon size={18}/> {m.short}
+            </Link>
+          );
+        })}
+        <div className="sidebar-bottom">
+          <div className="sidebar-user">
+            <span><Users size={17}/></span>
+            <small>{user?.email || "JVD Member"}</small>
+          </div>
+          <button className="sidebar-logout" onClick={onSignOut}>
+            <LogOut size={17}/> Sign out
+          </button>
+        </div>
+      </aside>
+
+      <main className="app-main">
+        <header className="workspace-topbar">
+          <div>
+            <span className="live-dot"/> JVD-PLUS WORKSPACE
+          </div>
+          <span>{user?.email || "Welcome"}</span>
+        </header>
+        <section className="workspace-content">
+          {children}
+        </section>
+      </main>
+    </div>
+  );
+}
+
 function Dashboard(){return <><div className="welcome-row"><div><div className="eyebrow">YOUR SPACE TO GROW</div><h1>Welcome to your <span>universe.</span></h1><p>Your JVD-plus journey starts here. Choose a space to explore.</p></div><div className="welcome-orb"><Globe2 size={54}/></div></div><div className="stats-grid"><div className="stat-card"><span>YOUR WORKSPACE</span><b>Ready to explore</b><small><CheckCircle2 size={14}/> Account area created</small></div><div className="stat-card"><span>ECOSYSTEM</span><b>5 connected spaces</b><small><Zap size={14}/> Expandable foundation</small></div><div className="stat-card"><span>YOUR NEXT STEP</span><b>Explore Life Intelligence</b><small><Activity size={14}/> Shape your daily flow</small></div></div><div className="dash-section-title"><div><div className="eyebrow">EXPLORE YOUR ECOSYSTEM</div><h2>Choose your next space</h2></div><span className="muted">More experiences are planned for future releases</span></div><div className="dash-module-grid">{modules.map((m,i)=><Link to={m.path} className={`dash-module tone-${m.tone}`} key={m.name}><span className="module-icon"><m.icon size={21}/></span><span className="module-number">0{i+1}</span><h3>{m.short}</h3><p>{m.desc}</p><span className="open-module">Explore space <ArrowUpRight size={15}/></span></Link>)}</div></>}
 function ModuleShowcase({module}){
  const tone=module.tone;

@@ -242,7 +242,123 @@ function AppLayout({ children, user, onSignOut }) {
   );
 }
 
-function Dashboard(){return <><div className="welcome-row"><div><div className="eyebrow">YOUR SPACE TO GROW</div><h1>Welcome to your <span>universe.</span></h1><p>Your JVD-plus journey starts here. Choose a space to explore.</p></div><div className="welcome-orb"><Globe2 size={54}/></div></div><div className="stats-grid"><div className="stat-card"><span>YOUR WORKSPACE</span><b>Ready to explore</b><small><CheckCircle2 size={14}/> Account area created</small></div><div className="stat-card"><span>ECOSYSTEM</span><b>5 connected spaces</b><small><Zap size={14}/> Expandable foundation</small></div><div className="stat-card"><span>YOUR NEXT STEP</span><b>Explore Life Intelligence</b><small><Activity size={14}/> Shape your daily flow</small></div></div><div className="dash-section-title"><div><div className="eyebrow">EXPLORE YOUR ECOSYSTEM</div><h2>Choose your next space</h2></div><span className="muted">More experiences are planned for future releases</span></div><div className="dash-module-grid">{modules.map((m,i)=><Link to={m.path} className={`dash-module tone-${m.tone}`} key={m.name}><span className="module-icon"><m.icon size={21}/></span><span className="module-number">0{i+1}</span><h3>{m.short}</h3><p>{m.desc}</p><span className="open-module">Explore space <ArrowUpRight size={15}/></span></Link>)}</div></>}
+
+function Dashboard(){
+  const [orbitPaused, setOrbitPaused] = useState(false);
+
+  return (
+    <div className="command-centre">
+      <div className="cc-stars" aria-hidden="true">
+        {Array.from({length: 24}, (_, i) => (
+          <i key={i} style={{
+            left: `${(i * 37) % 100}%`,
+            top: `${(i * 53) % 100}%`,
+            animationDelay: `${(i % 7) * 0.6}s`
+          }}/>
+        ))}
+      </div>
+
+      <section className="cc-hero">
+        <div className="cc-intro">
+          <div className="eyebrow">
+            <span className="pulse-dot"/> YOUR GLOBAL COMMAND CENTRE
+          </div>
+          <h1>Your universe.<br/><span>Your next move.</span></h1>
+          <p>
+            One connected space to explore ideas, build skills,
+            create opportunities and move forward.
+          </p>
+          <div className="cc-status">
+            <span className="cc-status-dot"/>
+            YOUR JVD-PLUS WORKSPACE
+          </div>
+        </div>
+
+        <div className={`cc-globe-stage ${orbitPaused ? 'orbit-paused' : ''}`}>
+          <div className="cc-orbit cc-orbit-one"/>
+          <div className="cc-orbit cc-orbit-two"/>
+          <div className="cc-orbit cc-orbit-three"/>
+          <div className="cc-globe-halo"/>
+          <div className="cc-earth">
+            <div className="cc-earth-grid"/>
+            <div className="cc-earth-land"/>
+            <div className="cc-earth-shine"/>
+          </div>
+          <div className="cc-satellite cc-satellite-one"><Sparkles size={15}/></div>
+          <div className="cc-satellite cc-satellite-two"><Star size={13}/></div>
+          <div className="cc-satellite cc-satellite-three"><Zap size={14}/></div>
+          <div className="cc-globe-label cc-label-top">ONE WORLD · MANY POSSIBILITIES</div>
+          <div className="cc-globe-label cc-label-bottom">JVD+ GLOBAL NETWORK</div>
+        </div>
+
+        <div className="cc-hero-footer">
+          <span><Globe2 size={15}/> A universe built to expand</span>
+          <button
+            className="cc-orbit-control"
+            onClick={() => setOrbitPaused(!orbitPaused)}
+            type="button"
+          >
+            {orbitPaused ? <Play size={14}/> : <span className="cc-pause-symbol">Ⅱ</span>}
+            {orbitPaused ? 'Resume motion' : 'Pause motion'}
+          </button>
+        </div>
+      </section>
+
+      <section className="cc-module-section">
+        <div className="cc-section-heading">
+          <div>
+            <div className="eyebrow">EXPLORE YOUR DIGITAL UNIVERSE</div>
+            <h2>Choose your <span>destination.</span></h2>
+            <p>Five connected spaces. One expanding ecosystem.</p>
+          </div>
+          <div className="cc-section-count">
+            <strong>05</strong>
+            <span>CORE SPACES</span>
+          </div>
+        </div>
+
+        <div className="cc-portal-grid">
+          {modules.map((m, i) => (
+            <Link
+              to={m.path}
+              className={`cc-portal tone-${m.tone}`}
+              key={m.name}
+            >
+              <div className="cc-portal-top">
+                <span className="cc-portal-icon"><m.icon size={23}/></span>
+                <span className="cc-portal-index">0{i+1} / 05</span>
+              </div>
+              <div className="cc-portal-orb">
+                <div className="cc-portal-orb-inner">
+                  <m.icon size={31}/>
+                </div>
+              </div>
+              <div className="cc-portal-copy">
+                <span className="cc-portal-tag">{m.tag}</span>
+                <h3>{m.name}</h3>
+                <p>{m.desc}</p>
+              </div>
+              <div className="cc-portal-bottom">
+                <span>ENTER SPACE</span>
+                <span className="cc-portal-arrow"><ArrowUpRight size={17}/></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="cc-future-strip">
+        <div className="cc-future-icon"><Orbit size={25}/></div>
+        <div>
+          <div className="eyebrow">THE UNIVERSE KEEPS EXPANDING</div>
+          <h3>More possibilities are on the horizon.</h3>
+          <p>New tools, experiences and connections can become part of JVD-plus as the platform evolves.</p>
+        </div>
+        <div className="cc-future-mark">JVD<span>+</span></div>
+      </section>
+    </div>
+  );
+}
 function ModuleShowcase({module}){
  const tone=module.tone;
  if(tone==='violet')return <div className="module-showcase tone-violet"><div className="showcase-head"><span>YOUR PERSONAL INTELLIGENCE</span><span className="preview-live">✦ CONCEPT PREVIEW</span></div><div className="life-orb-wrap"><div className="life-orb-ring ring-a"/><div className="life-orb-ring ring-b"/><div className="life-orb"><Sparkles size={34}/></div><span className="orb-caption">JVD INTELLIGENCE</span></div><div className="life-widget-grid"><div><small>DAILY FOCUS</small><b>Make today count</b><span>3 priorities to explore</span></div><div><small>YOUR MOMENTUM</small><b>68%</b><span className="tiny-progress"><i/></span></div></div><div className="showcase-foot"><span><Target size={14}/> Goals</span><span><Activity size={14}/> Daily flow</span><span><Sparkles size={14}/> Smart ideas</span></div></div>;

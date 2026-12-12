@@ -137,7 +137,7 @@ function AuthPage({mode}) {
   );
 }
 
-function Landing() {
+function LandingBackup() {
   return (
     <div className="landing-page">
       <Topbar />

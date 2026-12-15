@@ -194,19 +194,18 @@ function LandingBackup() {
 }
 
 
+
 function AppLayout({ children, user, onSignOut }) {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navigation = [
-    { label: "YOUR OVERVIEW", items: [
-      { path: "/app", name: "Command Centre", icon: LayoutDashboard }
-    ]},
-    { label: "YOUR UNIVERSE", items: modules.map(m => ({
+    { path: "/app", name: "Command Centre", icon: LayoutDashboard },
+    ...modules.map(m => ({
       path: m.path,
       name: m.short,
       icon: m.icon
-    }))}
+    }))
   ];
 
   return (
@@ -222,39 +221,35 @@ function AppLayout({ children, user, onSignOut }) {
       <aside className={`v5-sidebar ${menuOpen ? "v5-sidebar-open" : ""}`}>
         <div className="v5-brand">
           <Brand small />
-          <span className="v5-brand-caption">YOUR DIGITAL UNIVERSE</span>
+          <span className="v5-brand-caption">JVD+ UNIVERSE</span>
         </div>
 
-        <div className="v5-nav-caption">NAVIGATION</div>
+        <nav className="v5-icon-nav" aria-label="Main navigation">
+          {navigation.map(item => {
+            const Icon = item.icon;
+            const active = location.pathname === item.path;
 
-        {navigation.map(group => (
-          <div className="v5-nav-group" key={group.label}>
-            <div className="v5-nav-label">{group.label}</div>
-            {group.items.map(item => {
-              const Icon = item.icon;
-              const active = location.pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setMenuOpen(false)}
-                  className={`v5-nav-link ${active ? "v5-active" : ""}`}
-                >
-                  <span className="v5-nav-icon"><Icon size={18}/></span>
-                  <span>{item.name}</span>
-                  {active && <span className="v5-nav-indicator"/>}
-                </Link>
-              );
-            })}
-          </div>
-        ))}
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                title={item.name}
+                aria-label={item.name}
+                onClick={() => setMenuOpen(false)}
+                className={`v5-nav-link ${active ? "v5-active" : ""}`}
+              >
+                <span className="v5-nav-icon">
+                  <Icon size={21} />
+                </span>
+                <span className="v5-nav-text">{item.name}</span>
+                {active && <span className="v5-nav-indicator" />}
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="v5-sidebar-bottom">
-          <div className="v5-powered">
-            <Globe2 size={16}/>
-            <span>CONNECTED ECOSYSTEM</span>
-          </div>
-          <div className="v5-user-card">
+          <div className="v5-user-card" title={user?.email || "JVD Member"}>
             <div className="v5-user-avatar">
               {(user?.email || "J").charAt(0).toUpperCase()}
             </div>
@@ -263,10 +258,20 @@ function AppLayout({ children, user, onSignOut }) {
               <small>{user?.email || "Welcome to JVD-plus"}</small>
             </div>
           </div>
-          <button className="v5-logout" onClick={onSignOut}>
-            <LogOut size={17}/> Sign out
+
+          <button
+            className="v5-logout"
+            onClick={onSignOut}
+            title="Sign out"
+            aria-label="Sign out"
+          >
+            <LogOut size={19} />
+            <span>Sign out</span>
           </button>
-          <div className="v5-sidebar-footer">POWERED BY J INTERNATIONAL MARKETING</div>
+
+          <div className="v5-sidebar-footer">
+            POWERED BY JIM
+          </div>
         </div>
       </aside>
 
@@ -278,19 +283,23 @@ function AppLayout({ children, user, onSignOut }) {
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle navigation"
             >
-              <Menu size={21}/>
+              <Menu size={21} />
             </button>
+
             <div>
-              <div className="v5-topbar-kicker">JVD-PLUS / DIGITAL ECOSYSTEM</div>
+              <div className="v5-topbar-kicker">
+                JVD-PLUS / DIGITAL UNIVERSE
+              </div>
               <div className="v5-topbar-title">
                 {location.pathname === "/app"
-                  ? "Command Centre"
+                  ? "Global Command Centre"
                   : modules.find(m => m.path === location.pathname)?.short || "Your Space"}
               </div>
             </div>
           </div>
+
           <div className="v5-topbar-right">
-            <span className="v5-online"><i/> WORKSPACE</span>
+            <span className="v5-online"><i /> WORKSPACE</span>
             <span className="v5-topbar-avatar">
               {(user?.email || "J").charAt(0).toUpperCase()}
             </span>
@@ -304,6 +313,7 @@ function AppLayout({ children, user, onSignOut }) {
     </div>
   );
 }
+
 
 
 

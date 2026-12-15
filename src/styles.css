@@ -1010,3 +1010,145 @@
   .v5-topbar-title { font-size: 14px; }
   .v5-online { font-size: 7px; padding: 7px 9px; }
 }
+
+/* =========================================
+   JVD+ COMPACT ICON NAVIGATION
+========================================= */
+
+@media (min-width: 851px) {
+  .v5-sidebar {
+    width: 82px;
+    padding: 24px 12px 16px;
+    overflow: hidden;
+    transition: width .3s ease, box-shadow .3s ease;
+  }
+
+  .v5-sidebar:hover {
+    width: 248px;
+    box-shadow: 15px 0 45px rgba(0, 0, 0, .35);
+  }
+
+  .v5-brand {
+    padding: 0 4px 22px;
+    white-space: nowrap;
+  }
+
+  .v5-brand-caption,
+  .v5-nav-caption {
+    display: none;
+  }
+
+  .v5-icon-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 22px;
+  }
+
+  .v5-nav-link {
+    width: 56px;
+    min-height: 54px;
+    margin: 0 auto;
+    padding: 0;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .v5-nav-link:hover {
+    transform: none;
+  }
+
+  .v5-nav-text {
+    display: none;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+
+  .v5-sidebar:hover .v5-nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 11px;
+  }
+
+  .v5-sidebar:hover .v5-nav-text {
+    display: inline;
+    opacity: 1;
+  }
+
+  .v5-nav-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .v5-nav-indicator {
+    margin-left: auto;
+  }
+
+  .v5-sidebar-bottom {
+    width: 100%;
+  }
+
+  .v5-user-card {
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .v5-user-info,
+  .v5-logout span,
+  .v5-sidebar-footer {
+    display: none;
+  }
+
+  .v5-sidebar:hover .v5-user-card {
+    justify-content: flex-start;
+    padding: 12px 9px;
+  }
+
+  .v5-sidebar:hover .v5-user-info {
+    display: flex;
+  }
+
+  .v5-logout {
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .v5-sidebar:hover .v5-logout {
+    justify-content: flex-start;
+    padding: 11px;
+  }
+
+  .v5-sidebar:hover .v5-logout span,
+  .v5-sidebar:hover .v5-sidebar-footer {
+    display: block;
+  }
+
+  .v5-main {
+    width: calc(100% - 82px);
+    margin-left: 82px;
+    transition: width .3s ease, margin-left .3s ease;
+  }
+}
+
+@media (max-width: 850px) {
+  .v5-sidebar {
+    width: 258px;
+  }
+
+  .v5-nav-text {
+    display: inline;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-sidebar,
+  .v5-main,
+  .v5-nav-link,
+  .v5-nav-text {
+    transition: none !important;
+  }
+}
